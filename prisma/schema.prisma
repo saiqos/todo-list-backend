@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Task {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  description String? @db.VarChar(1000)
+  createdAt DateTime @db.Timestamptz() @default(now()) @map("created_at")
+  updatedAt DateTime @db.Timestamptz() @default(now()) @map("updated_at")
+  isCompleted Boolean @default(false) @map("is_completed")
+  isArchived Boolean @default(false) @map("is_archived")
+
+  @@map("tasks")
+}

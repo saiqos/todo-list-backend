@@ -1,0 +1,46 @@
+# Replace with the id returned by the create request below.
+@taskId = 1
+
+### Create a task — expect 201, trimmed title and null description
+POST http://127.0.0.1:3000/tasks
+Content-Type: application/json
+
+{
+  "title": "  Buy groceries  "
+}
+
+### Malformed JSON (missing title value) — expect 400 and "Invalid JSON body."
+POST http://127.0.0.1:3000/tasks
+Content-Type: application/json
+
+{"title": }
+
+### read all non-archived tasks
+GET http://127.0.0.1:3000/tasks
+
+### read one task by id
+GET http://127.0.0.1:3000/tasks/{{taskId}}
+
+### PATCH 1 — set description; expect 200, trimmed text and a new updatedAt
+PATCH http://127.0.0.1:3000/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "description": "  Pick up milk  " }
+
+### PATCH 2 — mark completed; expect 200, same description and updatedAt as PATCH 1
+PATCH http://127.0.0.1:3000/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "description": "This is new descriptionnn", "isCompleted": true }
+
+### PATCH 3 — clear description; expect 200, null description and isCompleted still true
+PATCH http://127.0.0.1:3000/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "description": "   " }
+
+### PATCH 4 — reject the entire update; expect 400 and isCompleted still true
+PATCH http://127.0.0.1:3000/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "title": "   ", "isCompleted": false }

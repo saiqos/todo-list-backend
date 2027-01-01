@@ -19,7 +19,7 @@ Content-Type: application/json
 GET http://127.0.0.1:3000/tasks
 
 ### Page 1 — expect at most 2 items, ordered by title then id
-GET http://127.0.0.1:3000/tasks?page=1&limit=2
+GET http://127.0.0.1:3000/tasks?page=1&limit=4
 
 ### Page 2
 GET http://127.0.0.1:3000/tasks?page=2&limit=3
@@ -49,7 +49,7 @@ Content-Type: application/json
 PATCH http://127.0.0.1:3000/tasks/{{taskId}}
 Content-Type: application/json
 
-{ "description": "This is new descriptionnn", "isCompleted": true }
+{ "description": "This is new descriptionnn", "isCompleted": true, "isArchived": true }
 
 ### PATCH 3 — clear description; expect 200, null description and isCompleted still true
 PATCH http://127.0.0.1:3000/tasks/{{taskId}}

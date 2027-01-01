@@ -19,7 +19,7 @@ export const getTasksController: RequestHandler = async (req, res) => {
     const parseResult = getTasksSchema.safeParse(req.query);
 
     if (!parseResult.success) {
-        return res.status(400).json({ message: 'Invalid pagination parameters.' });
+        return res.status(400).json({ message: 'Invalid query parameters.' });
     }
 
     const result = await getTasks(parseResult.data);

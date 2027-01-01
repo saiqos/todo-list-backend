@@ -6,9 +6,9 @@ export const createTask = (task: CreateTaskParams) => {
     return prisma.task.create({ data: task });
 };
 
-export const getTasks = async ({ page, limit }: GetTasksParams) => {
+export const getTasks = async ({ page, limit, archived }: GetTasksParams) => {
     const skip = (page - 1) * limit;
-    const where = { isArchived: false };
+    const where = { isArchived: archived };
 
     const [items, total] = await prisma.$transaction(
         [

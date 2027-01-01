@@ -15,8 +15,26 @@ Content-Type: application/json
 
 {"title": }
 
-### read all non-archived tasks
+### First page of non-archived tasks — expect 200, page 1, limit 20 and pagination metadata
 GET http://127.0.0.1:3000/tasks
+
+### Page 1 — expect at most 2 items, ordered by title then id
+GET http://127.0.0.1:3000/tasks?page=1&limit=2
+
+### Page 2
+GET http://127.0.0.1:3000/tasks?page=2&limit=3
+
+### Invalid page — expect 400 and "Invalid pagination parameters."
+GET http://127.0.0.1:3000/tasks?page=0&limit=2
+
+### Invalid limit — expect 400
+GET http://127.0.0.1:3000/tasks?page=1&limit=101
+
+### Non-numeric page — expect 400
+GET http://127.0.0.1:3000/tasks?page=abc&limit=2
+
+### Out-of-range page for a small test database — expect 200 and empty items
+GET http://127.0.0.1:3000/tasks?page=1000000&limit=2
 
 ### read one task by id
 GET http://127.0.0.1:3000/tasks/{{taskId}}
@@ -27,7 +45,7 @@ Content-Type: application/json
 
 { "description": "  Pick up milk  " }
 
-### PATCH 2 — mark completed; expect 200, same description and updatedAt as PATCH 1
+### PATCH 2 — change description and mark completed; expect 200 and a new updatedAt
 PATCH http://127.0.0.1:3000/tasks/{{taskId}}
 Content-Type: application/json
 

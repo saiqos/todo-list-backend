@@ -1,15 +1,29 @@
 import { prisma } from "../../db/client.ts";
 import type { Task } from "../../generated/prisma/client.ts";
-import type { CreateTaskParams, UpdateTaskParams } from "./tasks.schema.ts";
+import type { CreateTaskParams, GetTasksParams, UpdateTaskParams } from "./tasks.schema.ts";
 
 export const createTask = (task: CreateTaskParams) => {
     return prisma.task.create({ data: task });
 };
 
-export const getTasks = () => {
-    return prisma.task.findMany({
-        where: { isArchived: false }
-    });
+export const getTasks = async ({ page, limit }: GetTasksParams) => {
+    const skip = (page - 1) * limit;
+    const where = { isArchived: false };
+
+    const [items, total] = await prisma.$transaction(
+        [
+            prisma.task.findMany({
+                skip,
+                where,
+                take: limit,
+                orderBy: [{ title: 'asc' }, { id: 'asc' }],
+            }),
+            prisma.task.count({ where })
+        ],
+        { isolationLevel: 'RepeatableRead' }
+    );
+
+    return { items, page, limit, total, totalPages: Math.ceil(total / limit) };
 };
 
 export const getTaskById = (id: number) => {

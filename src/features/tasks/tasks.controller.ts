@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import { createTaskSchema, updateTaskSchema } from "./tasks.schema.ts";
+import { createTaskSchema, getTasksSchema, updateTaskSchema } from "./tasks.schema.ts";
 import { createTask, deleteTask, getTaskById, getTasks, updateTask } from "./tasks.service.ts";
 import { CREATE_TASK_ERROR_MSG } from "../../constants.ts";
 import { INVALID_TASK_ID_MESSAGE, TASK_NOT_FOUND_MESSAGE } from "../../constants.ts";
@@ -15,9 +15,15 @@ export const createTaskController: RequestHandler = async (req, res) => {
     }
 };
 
-export const getTasksController: RequestHandler = async (_req, res) => {
-    const tasks = await getTasks();
-    res.status(200).json(tasks);
+export const getTasksController: RequestHandler = async (req, res) => {
+    const parseResult = getTasksSchema.safeParse(req.query);
+
+    if (!parseResult.success) {
+        return res.status(400).json({ message: 'Invalid pagination parameters.' });
+    }
+
+    const result = await getTasks(parseResult.data);
+    res.status(200).json(result);
 };
 
 export const getTaskByIdController: RequestHandler = async (req, res) => {

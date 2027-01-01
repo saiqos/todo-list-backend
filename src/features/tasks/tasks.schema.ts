@@ -1,12 +1,15 @@
 import * as z from 'zod';
 
+export const getTasksSchema = z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20)
+});
+
 export const createTaskSchema = z.object({
     title: z.string().trim().min(1).max(255),
     description: z.string().trim().max(1000).nullish()
         .transform(value => value || null)
 });
-
-export type CreateTaskParams = z.infer<typeof createTaskSchema>;
 
 export const updateTaskSchema = z.object({
     title: createTaskSchema.shape.title.optional(),
@@ -18,4 +21,6 @@ export const updateTaskSchema = z.object({
     error: 'Provide at least one task field to update.'
 });
 
+export type GetTasksParams = z.infer<typeof getTasksSchema>;
+export type CreateTaskParams = z.infer<typeof createTaskSchema>;
 export type UpdateTaskParams = z.infer<typeof updateTaskSchema>;

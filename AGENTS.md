@@ -16,6 +16,15 @@ This is a learning project for a todo-list backend. The user knows frontend deve
 - If the user asks about one line or parameter, keep the answer focused on that question.
 - Offer a small independent exercise after completing a stage when it fits the current learning pace.
 
+## Explaining application flows
+
+- When explaining a feature or a multi-step concept, trace a concrete request through this project from input to response. Use plain language and numbered steps in execution order.
+- Show where the data comes from, which layer handles it, how it changes, what is stored, and what the client receives. Use familiar names such as `req.body`, the Zod schema, the controller, the service, and Prisma.
+- Make data location and lifetime explicit when relevant. For example, distinguish a password used during request processing, its hash stored in PostgreSQL, a server-side session, and a cookie stored in the browser.
+- Connect related scenarios so the user can follow how earlier work is used later. The authentication explanation should connect registration, login, authenticated requests, and logout.
+- Introduce technical terms at the step where they matter and explain their purpose. Small function calls or payload examples are welcome when they make the flow concrete.
+- Match the explanation to the requested scope. A question about one parameter needs a focused answer, while a question about an entire feature benefits from the complete data flow.
+
 ## Changes and code reviews
 
 - Read the current files and related call sites before reviewing or editing. Earlier conversation context may lag behind the code.
